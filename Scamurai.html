@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scamurai | Cyber Security</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#0a0a0a;
+            color:white;
+            line-height:1.6;
+        }
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 60px;
+            background:rgba(0,0,0,0.8);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        header h1{
+            color:#00c3ff;
+            font-size:32px;
+            text-shadow:0 0 10px #00c3ff;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#00c3ff;
+        }
+
+        .hero{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            flex-direction:column;
+            background:
+            linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+            url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87') center/cover;
+        }
+
+        .hero h2{
+            font-size:60px;
+            color:#00c3ff;
+            text-shadow:0 0 15px #00c3ff;
+        }
+
+        .hero p{
+            font-size:22px;
+            margin:20px 0;
+            max-width:700px;
+        }
+
+        .btn{
+            padding:14px 30px;
+            background:#00c3ff;
+            color:black;
+            border:none;
+            font-size:18px;
+            cursor:pointer;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            box-shadow:0 0 20px #00c3ff;
+            transform:scale(1.05);
+        }
+
+        section{
+            padding:80px 60px;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:40px;
+            margin-bottom:50px;
+            color:#00c3ff;
+        }
+
+        /* FEATURES GRID 3x2 */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:30px;
+        }
+
+        .card{
+            background:#111;
+            padding:30px;
+            border-radius:15px;
+            border:1px solid #00c3ff;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 0 20px #00c3ff;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#00c3ff;
+        }
+
+        /* SCORE BOARD */
+
+        .scoreboard{
+            margin-top:40px;
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+        }
+
+        .score-card{
+            background:#111;
+            border:1px solid #00c3ff;
+            border-radius:15px;
+            padding:30px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .score-card:hover{
+            transform:scale(1.05);
+            box-shadow:0 0 20px #00c3ff;
+        }
+
+        .score-card h2{
+            font-size:45px;
+            color:#00c3ff;
+            margin-bottom:10px;
+        }
+
+        .score-card p{
+            font-size:18px;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            background:#111;
+            border-top:1px solid #00c3ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1000px){
+
+            .cards{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+            .scoreboard{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+        }
+
+        @media(max-width:700px){
+
+            header{
+                padding:20px;
+                flex-direction:column;
+            }
+
+            nav{
+                margin-top:15px;
+            }
+
+            .hero h2{
+                font-size:40px;
+            }
+
+            .cards,
+            .scoreboard{
+                grid-template-columns:1fr;
+            }
+
+            section{
+                padding:60px 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SCAMURAI</h1>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#score">Score Board</a>
+            <a href="#stats">Stats</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>PROTECT WHAT MATTERS MOST</h2>
+
+        <p>
+            Scamurai helps users detect scams, secure passwords,
+            and protect digital identity with advanced cybersecurity tools.
+        </p>
+
+        <button class="btn" onclick="showAlert()">
+            Get Started
+        </button>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Scamurai</h2>
+
+        <p style="text-align:center; max-width:900px; margin:auto;">
+            Scamurai is an innovative cyber security platform designed
+            to fight phishing, scams, password breaches, and identity theft
+            with smart AI-powered protection.
+        </p>
+    </section>
+
+    <section id="features">
+
+        <h2 class="section-title">Our Features</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Breach Scanner</h3>
+                <p>Check if your data is leaked online.</p>
+            </div>
+
+            <div class="card">
+                <h3>Password Health</h3>
+                <p>Analyze strength of your passwords.</p>
+            </div>
+
+            <div class="card">
+                <h3>Phishing Detector</h3>
+                <p>Identify suspicious links instantly.</p>
+            </div>
+
+            <div class="card">
+                <h3>Privacy Scorecard</h3>
+                <p>Know your privacy score of device.</p>
+            </div>
+
+            <div class="card">
+                <h3>Secure Vault</h3>
+                <p>Store passwords safely with encryption.</p>
+            </div>
+
+            <div class="card">
+                <h3>Emergency Lock</h3>
+                <p>Secure your device in case of emergency.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SCORE BOARD SECTION -->
+
+    <section id="score">
+
+        <h2 class="section-title">Live Security Score Board</h2>
+
+        <div class="scoreboard">
+
+            <div class="score-card">
+                <h2>98%</h2>
+                <p>Threat Detection Accuracy</p>
+            </div>
+
+            <div class="score-card">
+                <h2>77%</h2>
+                <p>Password Health Monitor</p>
+            </div>
+
+            <div class="score-card">
+                <h2>0</h2>
+                <p>Phishing Detection</p>
+            </div>
+
+            <div class="score-card">
+                <h2>0</h2>
+                <p>Alert Detection</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="stats">
+
+        <h2 class="section-title">Market Impact</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>700M+</h3>
+                <p>Internet Users Protected</p>
+            </div>
+
+            <div class="card">
+                <h3>₹22,845 Cr</h3>
+                <p>Annual Scam Losses Prevented</p>
+            </div>
+
+            <div class="card">
+                <h3>80%</h3>
+                <p>Regional Language Support</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer id="contact">
+         <h2 style="color:#00c3ff; margin-bottom:20px;">Contact Us</h2>
+         <p>📞 Phone: +91 9187091870</p>
+         <p>📧 Email: support@scamurai.com</p>
+         <p>📸 Instagram: @Scamurai_official</p><br>
+        <p>© 2026 Scamurai | Cyber Security Platform</p>
+    </footer>
+
+    <script>
+
+        function showAlert(){
+            alert("Welcome to Scamurai...");
+        }
+
+    </script>
+
+</body>
+</html>
